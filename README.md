@@ -1,107 +1,242 @@
-# Bindu Collections
+# Bindu Collections – E-commerce Platform
 
-Full-stack store application for product catalogue, customer accounts, cart/checkout,
-orders, admin operations, payment verification, delivery updates, and PDF order invoices.
+A full-stack e-commerce application for sarees, bangles, and jewellery, built to support online product browsing, customer accounts, shopping carts, order management, and store administration.
 
-## Project layout
+## Features
 
-- `backend/` — FastAPI API, PostgreSQL access, authentication, image uploads, invoices, and backup scripts.
-- `frontend/` — React + Vite customer/admin application.
-- `backend/storage/product_images/` — local uploaded product images (included in this source package).
-- `add_payment_delivery_fields.sql` — incremental SQL migration for payment and delivery fields.
+### Customer Features
+- Browse products with category-based filtering and search.
+- View individual product details, prices, availability, and stock status.
+- Add products to the shopping cart and manage quantities.
+- Customer registration, login, and logout.
+- Manage customer profile and delivery address.
+- Secure checkout for authenticated customers.
+- View order history and track order status.
+- Cancel eligible pending and unpaid orders.
+- Download PDF order invoices.
+- WhatsApp-based order communication.
+
+### Admin Features
+- Secure admin authentication.
+- Add, edit, and delete products.
+- Upload and manage product images.
+- Manage product inventory and stock quantities.
+- View and manage customer orders.
+- Update order status.
+- Manually verify payment status.
+- Manage delivery partner information.
+- Download order invoices.
+
+### Backend and Security
+- REST API built with FastAPI.
+- PostgreSQL database integration.
+- JWT-based authentication.
+- Password hashing using Argon2.
+- Role-based access control for admin and customer operations.
+- Input validation and image upload validation.
+- Automatic stock validation and deduction during order creation.
+- Database and product-image backup utilities.
+
+## Technology Stack
+
+| Layer | Technology |
+|---|---|
+| Frontend | React, Vite, JavaScript |
+| Backend | Python, FastAPI |
+| Database | PostgreSQL |
+| Authentication | JWT, Argon2 |
+| API Communication | Axios |
+| Invoice Generation | ReportLab |
+| Testing | Pytest |
+| Version Control | Git, GitHub |
+
+## Project Structure
+
+```text
+Bindu-Collections-Ecommerce/
+│
+├── backend/
+│   ├── app/
+│   ├── scripts/
+│   ├── tests/
+│   ├── storage/
+│   ├── requirements.txt
+│   ├── requirements-dev.txt
+│   └── .env.example
+│
+├── frontend/
+│   ├── src/
+│   ├── public/
+│   └── package.json
+│
+├── add_payment_delivery_fields.sql
+├── README.md
+└── .gitignore
+```
 
 ## Requirements
 
-- Python 3.12+ (use the project's tested Windows Python environment if available).
-- Node.js 22+ and npm.
-- PostgreSQL 18 (the existing database must be preserved).
-- PostgreSQL command-line utilities (`pg_dump.exe`, `pg_restore.exe`) for database backup.
+- Python 3.12+
+- Node.js 22+
+- npm
+- PostgreSQL
+- Git
 
-## Local setup (Windows PowerShell)
+PostgreSQL command-line utilities are also required for database backup operations.
 
-### 1. Backend
+## Installation and Setup
+
+The following instructions use Windows PowerShell.
+
+### 1. Clone the Repository
 
 ```powershell
-cd C:\Bindu-Collections\backend
-py -3.12 -m venv venv
-.\venv\Scripts\Activate.ps1
-python -m pip install --upgrade pip
-pip install -r requirements.txt
-Copy-Item .env.example .env
+git clone https://github.com/binduenugula8543/Bindu-Collections-Ecommerce.git
+
+cd Bindu-Collections-Ecommerce
 ```
 
-Edit `backend\.env` locally with your own database and authentication settings.
-Never commit or share `.env`. Generate a new strong JWT secret and configure an Argon2
-admin password hash. Do not paste secrets into chat.
+### 2. Backend Setup
 
-Start the API from the repository root:
+Create and activate a Python virtual environment:
 
 ```powershell
-cd C:\Bindu-Collections
+py -3.12 -m venv backend\venv
+
+.\backend\venv\Scripts\Activate.ps1
+```
+
+Install dependencies:
+
+```powershell
+python -m pip install --upgrade pip
+
+pip install -r .\backend\requirements.txt
+
+pip install -r .\backend\requirements-dev.txt
+```
+
+Configure environment variables:
+
+```powershell
+Copy-Item .\backend\.env.example .\backend\.env
+```
+
+Edit `backend\.env` locally and configure:
+
+- PostgreSQL host, port, database name, username, and password.
+- Admin username and Argon2 password hash.
+- A strong, randomly generated JWT secret.
+- JWT algorithm and token expiry.
+- Allowed frontend origins.
+
+Never commit or share `.env` files or authentication secrets.
+
+Start the backend from the repository root:
+
+```powershell
+$env:PYTHONPATH = ".\backend"
+
 .\backend\venv\Scripts\python.exe -m uvicorn app.main:app --reload --app-dir backend
 ```
 
-API docs: `http://127.0.0.1:8000/docs`
+Backend API:
 
-### 2. Frontend
+`http://127.0.0.1:8000`
 
-Open a second PowerShell window:
+Interactive API documentation:
+
+`http://127.0.0.1:8000/docs`
+
+### 3. Frontend Setup
+
+Open a second PowerShell terminal:
 
 ```powershell
-cd C:\Bindu-Collections\frontend
+cd frontend
+
 npm install
-Copy-Item .env.example .env
+
 npm run dev
 ```
 
-Frontend: `http://localhost:5173`
+Frontend:
 
-`VITE_API_BASE_URL` controls the API base URL. `FRONTEND_ORIGINS` in the backend `.env`
-must contain the exact frontend origin(s), comma-separated.
+`http://localhost:5173`
 
-## Backups
+Configure `VITE_API_BASE_URL` if the frontend API URL needs to be changed. The backend's `FRONTEND_ORIGINS` must contain the exact frontend origin.
 
-From the repository root, with the backend environment configured:
+## Running Tests
+
+Run backend tests from the repository root:
+
+```powershell
+$env:PYTHONPATH = ".\backend"
+
+.\backend\venv\Scripts\python.exe -m pytest -q .\backend\tests
+```
+
+Build the frontend:
+
+```powershell
+cd frontend
+
+npm run build
+```
+
+## Database and Image Backups
+
+The project includes utilities for backing up the PostgreSQL database and uploaded product images.
+
+Run the full backup from the repository root:
 
 ```powershell
 .\backend\venv\Scripts\python.exe .\backend\scripts\run_full_backup.py
 ```
 
-This runs the PostgreSQL backup utility and then creates a timestamped ZIP of uploaded
-product images. Each step verifies its output. Backup files are written to `backups/`.
-The backup process does not restore, delete, or modify application records.
-
-Verify an existing product-image archive:
+Verify a product-image backup archive:
 
 ```powershell
 python .\backend\scripts\product_images_backup.py verify --file .\backups\product_images_YYYYMMDD_HHMMSS.zip
 ```
 
-The database dump and product-image ZIP are separate. Copy backups to an encrypted,
-off-site location; a backup stored only on the same laptop is not disaster recovery.
-Test restores only into a separately created, empty database. Never restore over the
-live store database.
+Database dumps and product-image archives are separate backup artifacts.
 
-## Important deployment notes
+**Backup recommendations:**
+- Keep backups in a secure, encrypted, off-site location.
+- Do not rely exclusively on backups stored on the same computer.
+- Test restoration using a separate, empty database.
+- Never restore over the live store database without a verified backup and a reviewed recovery plan.
 
-This repository is not yet a production deployment. Before going live:
+## Important Project Notes
 
-1. Rotate any credentials that may have been included in an earlier shared archive.
-2. Provision a production PostgreSQL database and document/review the complete schema
-   migration path. The included SQL file is incremental, not a complete initial schema.
-3. Configure persistent image storage or object storage; local container filesystems may
-   be ephemeral.
-4. Set production-only environment variables and exact frontend CORS origins.
-5. Deploy the API and frontend behind HTTPS with a custom domain.
-6. Replace the in-memory login rate limiter with a shared/distributed limiter if running
-   multiple API workers/instances.
-7. Configure off-site database and image backups and perform a separate restore drill.
-8. Run backend tests, frontend lint/build, and end-to-end customer/admin workflows on
-   the deployed environment before launch.
+- Payment verification is manual; no payment gateway integration is currently included.
+- Delivery partner details are managed manually; automatic Rapido integration is not included.
+- WhatsApp checkout prepares order communication; it does not automatically complete a payment.
+- Generated PDF invoices are order invoices, not GST tax invoices.
+- The included `add_payment_delivery_fields.sql` is an incremental migration, not a complete initial database schema.
 
-## Safety
+## Production Deployment Checklist
 
-- Do not share `.env`, `.env.backup`, database dumps, customer exports, or production secrets.
-- Do not run database restore or migration commands against the live database without a
-  fresh verified backup and an explicitly reviewed change plan.
-- The PDF invoice is an order invoice, not a GST tax invoice.
+This repository is not yet deployed to production.
+
+Before launching the application:
+
+1. Review and rotate credentials that may have been exposed in earlier shared archives.
+2. Provision a dedicated production PostgreSQL database.
+3. Review the complete database schema and migration process.
+4. Configure persistent image storage or object storage.
+5. Configure production environment variables and secure secrets.
+6. Restrict CORS to the actual production frontend domain.
+7. Deploy the frontend and backend behind HTTPS.
+8. Replace the in-memory login rate limiter with a shared limiter when using multiple workers or instances.
+9. Configure automated off-site backups and test database restoration.
+10. Run backend tests, frontend builds, and end-to-end customer and admin tests in the deployment environment.
+
+## Author
+
+**Bindu Enugula**
+
+GitHub: [binduenugula8543](https://github.com/binduenugula8543)
+
+Repository: [Bindu Collections – E-commerce Platform](https://github.com/binduenugula8543/Bindu-Collections-Ecommerce)
