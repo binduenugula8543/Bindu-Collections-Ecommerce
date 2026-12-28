@@ -1,0 +1,22 @@
+.env
+.env.*
+!.env.example
+venv/
+.venv/
+node_modules/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+htmlcov/
+dist/
+build/
+*.log
+
+# Local uploaded images and backup artifacts
+backend/storage/
+backups/
+*.dump
+
+# Local QA helper
+backend/check_admin_login.py

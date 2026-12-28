@@ -1,0 +1,741 @@
+
+/* ==============================
+   MAIN ACTION BUTTONS
+============================== */
+
+.main-action-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  margin: 20px 0;
+  flex-wrap: wrap;
+}
+
+.cart-toggle-button,
+.add-to-cart-button {
+  background-color: #795548;
+  color: white;
+  padding: 10px 18px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  margin-top: 10px;
+}
+
+.cart-toggle-button:hover,
+.add-to-cart-button:hover {
+  background-color: #5d4037;
+}
+
+.add-to-cart-button:disabled {
+  background-color: #999;
+  cursor: not-allowed;
+}
+
+/* ==============================
+   BINDU COLLECTIONS STORE HEADER
+============================== */
+
+.store-header {
+  background: #5d4037;
+  color: white;
+  padding: 22px 30px;
+  border-radius: 10px;
+  margin-bottom: 20px;
+
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.store-brand h1 {
+  margin: 0;
+  font-size: 28px;
+  letter-spacing: 1px;
+}
+
+.store-brand p {
+  margin: 5px 0 0;
+  color: #f5d9bd;
+  font-size: 13px;
+  letter-spacing: 2px;
+}
+
+.store-tagline {
+  margin: 0;
+  font-size: 15px;
+}
+
+/* ==============================
+   SHOPPING CART
+============================== */
+
+.shopping-cart {
+  max-width: 800px;
+  margin: 25px auto;
+  padding: 20px;
+  background: white;
+  border-radius: 10px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+}
+
+.cart-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.cart-items {
+  margin-top: 20px;
+}
+
+.cart-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  padding: 15px 0;
+  border-bottom: 1px solid #ddd;
+  flex-wrap: wrap;
+}
+
+.cart-item-info {
+  flex: 1;
+}
+
+.cart-quantity {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.cart-quantity button {
+  padding: 6px 12px;
+}
+
+.cart-remove-button {
+  background: #a94442;
+  color: white;
+}
+
+.cart-total {
+  text-align: right;
+  margin: 20px 0;
+}
+
+.empty-cart {
+  padding: 30px;
+  text-align: center;
+}
+
+/* ==============================
+   RESPONSIVE DESIGN
+============================== */
+
+@media (max-width: 600px) {
+  .store-header {
+    padding: 18px;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .store-brand h1 {
+    font-size: 23px;
+  }
+
+  .shopping-cart {
+    padding: 12px;
+  }
+
+  .cart-item {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .cart-total {
+    text-align: left;
+  }
+}
+
+/* Shopping Navigation */
+
+.shopping-navigation {
+  background: #ffffff;
+  padding: 18px;
+  margin: 20px 0;
+  border-radius: 10px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+
+.search-container {
+  position: relative;
+  max-width: 650px;
+  margin: 0 auto 18px;
+}
+
+.search-box {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 13px 45px 13px 15px;
+  border: 1px solid #c9b5a5;
+  border-radius: 7px;
+  font-size: 15px;
+  outline: none;
+}
+
+.search-box:focus {
+  border-color: #795548;
+  box-shadow: 0 0 0 2px rgba(121, 85, 72, 0.12);
+}
+
+.search-icon {
+  position: absolute;
+  right: 15px;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.category-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.category-buttons button {
+  background: #f5eee8;
+  color: #5d4037;
+  border: 1px solid #e0d0c5;
+  padding: 10px 22px;
+  border-radius: 20px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.category-buttons button:hover,
+.category-buttons button.active {
+  background: #795548;
+  color: white;
+}
+
+.catalogue-controls {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin: 18px 0;
+  flex-wrap: wrap;
+}
+
+.catalogue-controls select {
+  padding: 10px;
+  border: 1px solid #c9b5a5;
+  border-radius: 6px;
+  background: white;
+}
+
+@media (max-width: 600px) {
+  .shopping-navigation {
+    padding: 12px;
+  }
+
+  .category-buttons {
+    gap: 8px;
+  }
+
+  .category-buttons button {
+    padding: 9px 14px;
+  }
+
+  .catalogue-controls {
+    justify-content: stretch;
+    flex-direction: column;
+  }
+
+  .catalogue-controls select {
+    width: 100%;
+  }
+}
+/* Delete Confirmation Modal */
+.delete-confirm-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.55);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  z-index: 1000;
+}
+
+.delete-confirm-modal {
+  width: 100%;
+  max-width: 420px;
+  background: #fff;
+  padding: 28px;
+  border-radius: 12px;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.2);
+  text-align: center;
+}
+
+.delete-confirm-modal h2 {
+  color: #5b3525;
+  margin-bottom: 16px;
+}
+
+.delete-confirm-modal p {
+  color: #555;
+  line-height: 1.6;
+  margin-bottom: 12px;
+}
+
+.delete-confirm-actions {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.delete-confirm-actions button {
+  padding: 10px 20px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.delete-confirm-actions button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.confirm-delete-button {
+  background: #b83232;
+  color: white;
+}
+
+.confirm-delete-button:hover:not(:disabled) {
+  background: #922525;
+}
+/* Success Message */
+.success-message {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #e8f5e9;
+  color: #256029;
+  border: 1px solid #a5d6a7;
+  padding: 12px 16px;
+  margin: 16px 0;
+  border-radius: 8px;
+}
+
+.success-message p {
+  margin: 0;
+}
+
+.success-message button {
+  border: none;
+  background: transparent;
+  color: #256029;
+  font-size: 22px;
+  cursor: pointer;
+}
+
+/* ==============================
+   DAY 21 - PRODUCT CATALOGUE
+============================== */
+
+.products {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 24px;
+  margin: 24px 0;
+  align-items: stretch;
+}
+
+.product-card {
+  background: #ffffff;
+  border: 1px solid #eaded4;
+  border-radius: 12px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.06);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.product-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 7px 18px rgba(0, 0, 0, 0.10);
+}
+
+.product-image {
+  width: 100%;
+  height: 240px;
+  object-fit: cover;
+  border-radius: 8px;
+  background: #f5eee8;
+}
+
+.product-card h2 {
+  font-size: 18px;
+  color: #5d4037;
+  margin: 15px 0 8px;
+}
+
+.product-card button {
+  margin-top: 10px;
+}
+
+.product-details {
+  max-width: 650px;
+  margin: 25px auto;
+  padding: 24px;
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 3px 14px rgba(0, 0, 0, 0.08);
+}
+
+.details-image {
+  width: 100%;
+  max-width: 420px;
+  height: 420px;
+  object-fit: contain;
+  background: #f5eee8;
+  border-radius: 10px;
+}
+
+.image-preview {
+  margin: 16px 0;
+}
+
+.image-preview img {
+  max-width: 100%;
+  object-fit: contain;
+  background: #f5eee8;
+}
+
+.product-count {
+  color: #795548;
+  font-weight: 600;
+}
+
+@media (max-width: 600px) {
+  .products {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .product-card {
+    padding: 10px;
+  }
+
+  .product-image {
+    height: 170px;
+  }
+
+  .product-card h2 {
+    font-size: 15px;
+  }
+
+  .details-image {
+    height: 280px;
+  }
+
+  .product-details {
+    padding: 14px;
+  }
+}
+
+@media (max-width: 360px) {
+  .products {
+    grid-template-columns: 1fr;
+  }
+}
+/* ==========================================
+   MOBILE RESPONSIVE POLISH
+   Bindu Collections
+========================================== */
+
+@media (max-width: 600px) {
+
+  .welcome-container {
+    width: 100%;
+    padding: 12px;
+  }
+
+  .welcome-container > h1 {
+    font-size: 26px;
+    line-height: 1.25;
+    margin: 12px 0;
+  }
+
+  .welcome-container > p {
+    font-size: 14px;
+    line-height: 1.5;
+    padding: 0 4px;
+  }
+
+  /* Account and shopping navigation */
+  .main-action-buttons {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: stretch;
+    justify-content: stretch;
+    gap: 10px;
+    margin: 16px 0;
+  }
+
+  .main-action-buttons > span {
+    grid-column: 1 / -1;
+    text-align: center;
+    font-weight: 600;
+    padding: 4px;
+  }
+
+  .main-action-buttons button {
+    width: 100%;
+    min-width: 0;
+    min-height: 42px;
+    margin: 0;
+    padding: 9px 6px;
+    font-size: 13px;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+
+  .cart-toggle-button,
+  .add-to-cart-button {
+    min-height: 42px;
+    padding: 10px 8px;
+  }
+
+  /* Search and category navigation */
+  .shopping-navigation {
+    padding: 12px 8px;
+    margin: 14px 0;
+  }
+
+  .search-container {
+    width: 100%;
+    margin-bottom: 12px;
+  }
+
+  .search-box {
+    min-height: 44px;
+    font-size: 14px;
+  }
+
+  .category-buttons {
+    gap: 7px;
+    justify-content: center;
+  }
+
+  .category-buttons button {
+    padding: 9px 13px;
+    font-size: 13px;
+  }
+
+  .catalogue-controls {
+    gap: 9px;
+    margin: 12px 0;
+  }
+
+  .catalogue-controls select {
+    min-height: 42px;
+    font-size: 14px;
+  }
+
+  .product-count {
+    font-size: 14px;
+    margin: 16px 0;
+  }
+
+  /* Product catalogue */
+  .products {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    margin: 16px 0;
+  }
+
+  .product-card {
+    min-width: 0;
+    padding: 9px;
+    border-radius: 10px;
+  }
+
+  .product-image {
+    width: 100%;
+    height: 155px;
+    object-fit: contain;
+    border-radius: 7px;
+  }
+
+  .product-card h2 {
+    font-size: 14px;
+    line-height: 1.4;
+    margin: 10px 0 6px;
+    overflow-wrap: anywhere;
+  }
+
+  .product-card p {
+    font-size: 13px;
+    line-height: 1.5;
+  }
+
+  .product-card button {
+    width: 100%;
+    min-height: 38px;
+    padding: 8px 5px;
+    font-size: 12px;
+    margin-top: 8px;
+  }
+
+  /* Cart and product details */
+  .shopping-cart,
+  .product-details {
+    width: 100%;
+    padding: 12px;
+    margin: 16px auto;
+  }
+
+  .cart-header {
+    align-items: flex-start;
+  }
+
+  .cart-quantity {
+    gap: 8px;
+  }
+
+  .cart-quantity button {
+    min-width: 36px;
+    min-height: 36px;
+  }
+
+  .details-image {
+    width: 100%;
+    height: 260px;
+    object-fit: contain;
+  }
+
+  /* Confirmation and success messages */
+  .success-message {
+    gap: 10px;
+    padding: 10px;
+    font-size: 13px;
+  }
+
+  .delete-confirm-modal {
+    padding: 20px 14px;
+  }
+
+  .delete-confirm-actions {
+    flex-wrap: wrap;
+  }
+
+  .delete-confirm-actions button {
+    flex: 1;
+    min-width: 110px;
+  }
+}
+
+/* Extra-small mobile screens */
+@media (max-width: 360px) {
+
+  .welcome-container > h1 {
+    font-size: 23px;
+  }
+
+  .main-action-buttons {
+    gap: 7px;
+  }
+
+  .main-action-buttons button {
+    font-size: 12px;
+    padding: 8px 4px;
+  }
+
+  .products {
+    gap: 8px;
+  }
+
+  .product-card {
+    padding: 7px;
+  }
+
+  .product-image {
+    height: 135px;
+  }
+
+  .category-buttons button {
+    padding: 8px 10px;
+    font-size: 12px;
+  }
+}
+
+
+/* Final mobile overflow fixes */
+@media (max-width: 600px) {
+  .welcome-container,
+  .shopping-navigation,
+  .main-action-buttons,
+  .category-buttons {
+    max-width: 100%;
+    min-width: 0;
+  }
+
+  .main-action-buttons {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .main-action-buttons button {
+    min-width: 0;
+    max-width: 100%;
+    overflow-wrap: break-word;
+    word-break: normal;
+  }
+
+  .category-buttons {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: 100%;
+    gap: 8px;
+  }
+
+  .category-buttons button {
+    width: 100%;
+    min-width: 0;
+    padding: 9px 5px;
+    white-space: normal;
+    font-size: 12px;
+  }
+
+  .products {
+    width: 100%;
+    min-width: 0;
+  }
+
+  body {
+    overflow-x: hidden;
+  }
+}
+
+/* Fix long navigation labels on mobile */
+@media (max-width: 600px) {
+  .main-action-buttons button {
+    white-space: normal !important;
+    overflow-wrap: anywhere !important;
+    word-break: normal;
+    line-height: 1.3;
+    font-size: 11px;
+    padding: 8px 4px;
+    min-height: 44px;
+    height: auto;
+  }
+}
