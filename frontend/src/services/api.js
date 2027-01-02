@@ -39,13 +39,23 @@ function getAuthType(config) {
   return 'admin'
 }
 
-// Attach the correct token to each request.
+// Attach authentication and correct content type.
 api.interceptors.request.use(
   (config) => {
     const authType = getAuthType(config)
 
     config.headers = config.headers || {}
     config.headers.Authorization = ''
+
+    // Let the browser set the multipart boundary for file uploads.
+    if (config.data instanceof FormData) {
+      if (typeof config.headers.delete === 'function') {
+        config.headers.delete('Content-Type')
+      } else {
+        delete config.headers['Content-Type']
+        delete config.headers['content-type']
+      }
+    }
 
     if (authType === 'customer') {
       const token = sessionStorage.getItem('customer_token')
